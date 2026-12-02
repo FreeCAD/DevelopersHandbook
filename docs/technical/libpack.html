@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The FreeCAD Developers Handbook has moved</title>
+<link rel="canonical" href="https://www.freecad.org/dev/tech/libpack/">
+<meta http-equiv="refresh" content="0; url=https://www.freecad.org/dev/tech/libpack/">
+<script>
+    (function () {
+        // The new URL for an entry of the map ({to, anchors}) and the "#..."
+        // of the link that was followed.
+        function resolve(entry, hash) {
+            var target = entry.to;
+            var id = "";
+            try {
+                id = decodeURIComponent(hash.replace(/^#/, "")).toLowerCase();
+            } catch (e) {
+            }
+            if (id && entry.anchors && Object.prototype.hasOwnProperty.call(entry.anchors, id)) {
+                target = entry.anchors[id];
+            } else if (id && target.indexOf("#") < 0) {
+                target += hash;
+            }
+            return /^https?:/.test(target) ? target : "https://www.freecad.org" + target;
+        }
+        window.location.replace(resolve({"to": "/dev/tech/libpack/"}, window.location.hash));
+    })();
+</script>
+</head>
+<body>
+<p>The FreeCAD Developers Handbook has moved to <a href="https://www.freecad.org/dev/tech/libpack/">https://www.freecad.org/dev/tech/libpack/</a>.</p>
+</body>
+</html>

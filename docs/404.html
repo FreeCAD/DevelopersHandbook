@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The FreeCAD Developers Handbook has moved</title>
+<script>
+    (function () {
+        // The new URL for an entry of the map ({to, anchors}) and the "#..."
+        // of the link that was followed.
+        function resolve(entry, hash) {
+            var target = entry.to;
+            var id = "";
+            try {
+                id = decodeURIComponent(hash.replace(/^#/, "")).toLowerCase();
+            } catch (e) {
+            }
+            if (id && entry.anchors && Object.prototype.hasOwnProperty.call(entry.anchors, id)) {
+                target = entry.anchors[id];
+            } else if (id && target.indexOf("#") < 0) {
+                target += hash;
+            }
+            return /^https?:/.test(target) ? target : "https://www.freecad.org" + target;
+        }
+        var map = {
+            "": {
+                "to": "/dev/",
+                "anchors": {
+                    "roadmap": "/dev/roadmap/",
+                    "getting-started": "/dev/setup/",
+                    "design-guide": "/dev/design/",
+                    "code-formatting-guide": "/dev/code/formatting/",
+                    "good-practices--code-review-guide": "/dev/code/practices/",
+                    "maintainers-guide": "/dev/teams/maintainers/",
+                    "technical-guide": "/dev/tech/"
+                }
+            },
+            "/roadmap": {
+                "to": "/dev/roadmap/"
+            },
+            "/roadmap/next": {
+                "to": "/dev/roadmap/#the-next-release",
+                "anchors": {
+                    "topological-naming-problem": "/dev/roadmap/#topological-naming-problem",
+                    "assembly-workbench": "/dev/roadmap/#assembly-workbench",
+                    "material-system": "/dev/roadmap/#material-system",
+                    "initial-user-experience": "/dev/roadmap/#initial-user-experience"
+                }
+            },
+            "/roadmap/rationale": {
+                "to": "/dev/roadmap/#roadmap-rationale",
+                "anchors": {
+                    "why-build-a-roadmap": "/dev/roadmap/#why-build-a-roadmap",
+                    "why-now": "/dev/roadmap/#why-now",
+                    "who-gets-to-writechange-it": "/dev/roadmap/#who-gets-to-writechange-it"
+                }
+            },
+            "/gettingstarted": {
+                "to": "/dev/setup/build/",
+                "anchors": {
+                    "running-and-debugging": "/dev/setup/",
+                    "finding-tasks-to-work-on": "/dev/setup/workflow/",
+                    "collaborating-with-others": "/dev/setup/workflow/",
+                    "submitting-a-pr": "/dev/setup/workflow/#submitting-a-pr",
+                    "pr-review-process": "/dev/setup/workflow/#pr-review-process",
+                    "rebasing": "/dev/setup/workflow/#rebasing",
+                    "dos": "/dev/setup/workflow/#dos",
+                    "donts": "/dev/setup/workflow/#donts"
+                }
+            },
+            "/gettingstarted/dependencies": {
+                "to": "/dev/setup/dependencies/"
+            },
+            "/gettingstarted/vscode": {
+                "to": "/dev/setup/vscode/"
+            },
+            "/gettingstarted/clion": {
+                "to": "/dev/setup/clion/"
+            },
+            "/designguide": {
+                "to": "/dev/design/",
+                "anchors": {
+                    "how-to-use-this-guide": "/dev/design/intro/#how-to-use-this-guide",
+                    "assumptions": "/dev/design/intro/#assumptions"
+                }
+            },
+            "/designguide/history-and-purpose": {
+                "to": "/dev/design/intro/"
+            },
+            "/designguide/glossary": {
+                "to": "/dev/design/ui-glossary/"
+            },
+            "/designguide/principles": {
+                "to": "/dev/design/principles/"
+            },
+            "/designguide/laws-of-ux": {
+                "to": "/dev/design/principles/"
+            },
+            "/designguide/zones": {
+                "to": "/dev/design/zones/"
+            },
+            "/designguide/elements": {
+                "to": "/dev/design/elements/"
+            },
+            "/designguide/input-hints": {
+                "to": "/dev/design/hints/"
+            },
+            "/designguide/naming": {
+                "to": "/dev/design/naming/",
+                "anchors": {
+                    "how-to-implement-title-case": "/dev/design/naming/#ui-text-style"
+                }
+            },
+            "/designguide/logo": {
+                "to": "/dev/design/branding/"
+            },
+            "/codeformatting": {
+                "to": "/dev/code/formatting/"
+            },
+            "/codeformatting/c++": {
+                "to": "/dev/code/formatting/#c"
+            },
+            "/codeformatting/python": {
+                "to": "/dev/code/formatting/#python"
+            },
+            "/codeformatting/copyright-spdx": {
+                "to": "/dev/code/copyright/#spdx-annotations",
+                "anchors": {
+                    "placement": "/dev/code/copyright/#placement",
+                    "license": "/dev/code/copyright/#license",
+                    "c": "/dev/code/copyright/#c",
+                    "python": "/dev/code/copyright/#python",
+                    "copyright": "/dev/code/copyright/#copyright",
+                    "person": "/dev/code/copyright/#person",
+                    "organization": "/dev/code/copyright/#organization",
+                    "examples": "/dev/code/copyright/#examples",
+                    "1-internal-c-source-file": "/dev/code/copyright/#1-internal-c-source-file",
+                    "2-external-c-source-file": "/dev/code/copyright/#2-external-c-source-file",
+                    "3-mixed-python-licensing": "/dev/code/copyright/#3-mixed-python-licensing",
+                    "4-executable-python-script": "/dev/code/copyright/#4-executable-python-script",
+                    "5-icons": "/dev/code/copyright/#icons",
+                    "6-documentation": "/dev/code/copyright/#documentation"
+                }
+            },
+            "/codeformatting/copyright-headers": {
+                "to": "/dev/code/copyright/#copyright-headers",
+                "anchors": {
+                    "conditions": "/dev/code/copyright/#conditions",
+                    "statements": "/dev/code/copyright/#statements",
+                    "license-text": "/dev/code/copyright/#license-text"
+                }
+            },
+            "/codeformatting/copyright-snippets": {
+                "to": "/dev/code/copyright/#copyright-snippets",
+                "anchors": {
+                    "c": "/dev/code/copyright/#c-1",
+                    "python": "/dev/code/copyright/#python-1",
+                    "other": "/dev/code/copyright/#others"
+                }
+            },
+            "/bestpractices": {
+                "to": "/dev/code/practices/"
+            },
+            "/bestpractices/c++practices": {
+                "to": "/dev/code/cpp/"
+            },
+            "/bestpractices/pythonpractices": {
+                "to": "/dev/code/python/"
+            },
+            "/bestpractices/codereview": {
+                "to": "/dev/code/review/"
+            },
+            "/maintainersguide": {
+                "to": "/dev/teams/maintainers/",
+                "anchors": {
+                    "the-team": "/dev/teams/maintainers/#the-current-team-of-maintainers",
+                    "contributingmd": "/dev/teams/maintainers/#contributing-document"
+                }
+            },
+            "/maintainersguide/git": {
+                "to": "/dev/teams/git/"
+            },
+            "/maintainersguide/aec": {
+                "to": "/dev/teams/addons-group/"
+            },
+            "/maintainersguide/teams": {
+                "to": "/dev/teams/",
+                "anchors": {
+                    "design-working-group-dwg": "/dev/teams/design-group/",
+                    "mission": "/dev/teams/design-group/#mission",
+                    "contact-info": "/dev/teams/design-group/#contact-info",
+                    "cad-working-group-cwg": "/dev/teams/cad-group/",
+                    "mission-1": "/dev/teams/cad-group/#mission",
+                    "contact-info-1": "/dev/teams/cad-group/#contact-info",
+                    "code-quality-working-group-cqwg": "/dev/teams/code-group/",
+                    "mission-2": "/dev/teams/code-group/#mission",
+                    "contact-info-2": "/dev/teams/code-group/#contact-info"
+                }
+            },
+            "/technical": {
+                "to": "/dev/tech/",
+                "anchors": {
+                    "the-basics": "/dev/tech/toolset/",
+                    "modifying-freecad": "/dev/tech/toolset/#modifying-freecad",
+                    "release-management": "/dev/tech/release/",
+                    "see-also": "/dev/tech/toolset/#see-also"
+                }
+            },
+            "/technical/automated_testing": {
+                "to": "/dev/tech/tests/"
+            },
+            "/technical/checklistfornewfeaturec++": {
+                "to": "/dev/tech/checklist/"
+            },
+            "/technical/codesigning": {
+                "to": "/dev/tech/signing/"
+            },
+            "/technical/createpythonbindingforcpp": {
+                "to": "/dev/tech/python-binding/"
+            },
+            "/technical/developerglossary": {
+                "to": "/dev/tech/code-glossary/"
+            },
+            "/technical/libpack": {
+                "to": "/dev/tech/libpack/"
+            },
+            "/technical/objectdeletion": {
+                "to": "/dev/tech/deletion/"
+            },
+            "/technical/preferences": {
+                "to": "/dev/tech/preferences/"
+            },
+            "/technical/profiling-python": {
+                "to": "/dev/tech/python-profiling/"
+            },
+            "/technical/propertychanges": {
+                "to": "/dev/tech/properties/"
+            },
+            "/technical/pythonstubspackage": {
+                "to": "/dev/tech/python-stubs/"
+            },
+            "/technical/referencelibrary": {
+                "to": "/dev/tech/references/"
+            },
+            "/technical/releasepackages": {
+                "to": "/dev/tech/packages/"
+            },
+            "/technical/releaseprocess": {
+                "to": "/dev/tech/release/"
+            },
+            "/technical/majorrelease": {
+                "to": "/dev/tech/release/#major-releases",
+                "anchors": {
+                    "announcement-preparation": "/dev/tech/release/#announcement-preparation",
+                    "announcement-milestone": "/dev/tech/release/#announcement-milestone",
+                    "final-feature-submission-stage": "/dev/tech/release/#final-feature-submission-stage",
+                    "pr-review-milestone": "/dev/tech/release/#pr-review-milestone",
+                    "pr-merge-phase": "/dev/tech/release/#pr-merge-phase",
+                    "release-candidates": "/dev/tech/release/#release-candidates",
+                    "final-release": "/dev/tech/release/#final-release",
+                    "release-announcement": "/dev/tech/release/#release-announcement"
+                }
+            },
+            "/technical/minorrelease": {
+                "to": "/dev/tech/release/#minor-releases",
+                "anchors": {
+                    "creation-of-release-milestone": "/dev/tech/release/#creation-of-release-milestone",
+                    "create-a-backport-pr": "/dev/tech/release/#create-a-backport-pr",
+                    "creating-the-minor-version-release": "/dev/tech/release/#creating-the-minor-version-release"
+                }
+            },
+            "/technical/snap": {
+                "to": "/dev/tech/snap/"
+            },
+            "/technical/sourcetreebasics": {
+                "to": "/dev/tech/src/"
+            },
+            "/technical/theapplicationmodule": {
+                "to": "/dev/tech/app/"
+            },
+            "/technical/translation": {
+                "to": "/dev/tech/translations/"
+            },
+            "/technical/websites": {
+                "to": "/dev/web/start/#website-ecosystem"
+            },
+            "/technical/freecadweb": {
+                "to": "/dev/web/start/",
+                "anchors": {
+                    "running-locally": "/dev/web/start/#building",
+                    "managing-translations": "/dev/web/locales/"
+                }
+            },
+            "/technical/fpaweb": {
+                "to": "/dev/web/start/#website-ecosystem"
+            },
+            "/technical/devbook": {
+                "to": "/dev/web/start/#contributions"
+            },
+            "/images": {
+                "to": "/dev/design/branding/"
+            },
+            "/images/guidelines.pdf": {
+                "to": "/dev/design/branding/guidelines.pdf"
+            },
+            "/images/guidelines-4.svg": {
+                "to": "/dev/design/branding/guidelines.svg"
+            },
+            "/images/logo_kit.zip": {
+                "to": "https://fpa.freecad.org/images/logos/logo_kit.zip"
+            }
+        };
+        // Path below /DevelopersHandbook, without "index.html", ".html", ".md" or a
+        // trailing slash.
+        var path = window.location.pathname;
+        try {
+            path = decodeURIComponent(path);
+        } catch (e) {
+        }
+        path = path
+            .replace(/^\/DevelopersHandbook/i, "")
+            .replace(/\/index\.(html|md)$/i, "")
+            .replace(/\.(html|md)$/i, "")
+            .replace(/\/+$/, "")
+            .toLowerCase();
+        var parts = path.split("/");
+        var entry = {"to": "/dev/"};
+        for (var n = parts.length; n > 0; n--) {
+            var prefix = parts.slice(0, n).join("/");
+            if (Object.prototype.hasOwnProperty.call(map, prefix)) {
+                entry = map[prefix];
+                break;
+            }
+        }
+        window.location.replace(resolve(entry, window.location.hash));
+    })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://www.freecad.org/dev/"></noscript>
+</head>
+<body>
+<p>The FreeCAD Developers Handbook has moved to <a href="https://www.freecad.org/dev/">https://www.freecad.org/dev/</a>.</p>
+</body>
+</html>

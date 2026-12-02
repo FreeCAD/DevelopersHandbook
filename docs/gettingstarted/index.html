@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The FreeCAD Developers Handbook has moved</title>
+<link rel="canonical" href="https://www.freecad.org/dev/setup/build/">
+<meta http-equiv="refresh" content="0; url=https://www.freecad.org/dev/setup/build/">
+<script>
+    (function () {
+        // The new URL for an entry of the map ({to, anchors}) and the "#..."
+        // of the link that was followed.
+        function resolve(entry, hash) {
+            var target = entry.to;
+            var id = "";
+            try {
+                id = decodeURIComponent(hash.replace(/^#/, "")).toLowerCase();
+            } catch (e) {
+            }
+            if (id && entry.anchors && Object.prototype.hasOwnProperty.call(entry.anchors, id)) {
+                target = entry.anchors[id];
+            } else if (id && target.indexOf("#") < 0) {
+                target += hash;
+            }
+            return /^https?:/.test(target) ? target : "https://www.freecad.org" + target;
+        }
+        window.location.replace(resolve({"to": "/dev/setup/build/", "anchors": {"running-and-debugging": "/dev/setup/", "finding-tasks-to-work-on": "/dev/setup/workflow/", "collaborating-with-others": "/dev/setup/workflow/", "submitting-a-pr": "/dev/setup/workflow/#submitting-a-pr", "pr-review-process": "/dev/setup/workflow/#pr-review-process", "rebasing": "/dev/setup/workflow/#rebasing", "dos": "/dev/setup/workflow/#dos", "donts": "/dev/setup/workflow/#donts"}}, window.location.hash));
+    })();
+</script>
+</head>
+<body>
+<p>The FreeCAD Developers Handbook has moved to <a href="https://www.freecad.org/dev/setup/build/">https://www.freecad.org/dev/setup/build/</a>.</p>
+</body>
+</html>

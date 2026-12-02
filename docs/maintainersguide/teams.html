@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The FreeCAD Developers Handbook has moved</title>
+<link rel="canonical" href="https://www.freecad.org/dev/teams/">
+<meta http-equiv="refresh" content="0; url=https://www.freecad.org/dev/teams/">
+<script>
+    (function () {
+        // The new URL for an entry of the map ({to, anchors}) and the "#..."
+        // of the link that was followed.
+        function resolve(entry, hash) {
+            var target = entry.to;
+            var id = "";
+            try {
+                id = decodeURIComponent(hash.replace(/^#/, "")).toLowerCase();
+            } catch (e) {
+            }
+            if (id && entry.anchors && Object.prototype.hasOwnProperty.call(entry.anchors, id)) {
+                target = entry.anchors[id];
+            } else if (id && target.indexOf("#") < 0) {
+                target += hash;
+            }
+            return /^https?:/.test(target) ? target : "https://www.freecad.org" + target;
+        }
+        window.location.replace(resolve({"to": "/dev/teams/", "anchors": {"design-working-group-dwg": "/dev/teams/design-group/", "mission": "/dev/teams/design-group/#mission", "contact-info": "/dev/teams/design-group/#contact-info", "cad-working-group-cwg": "/dev/teams/cad-group/", "mission-1": "/dev/teams/cad-group/#mission", "contact-info-1": "/dev/teams/cad-group/#contact-info", "code-quality-working-group-cqwg": "/dev/teams/code-group/", "mission-2": "/dev/teams/code-group/#mission", "contact-info-2": "/dev/teams/code-group/#contact-info"}}, window.location.hash));
+    })();
+</script>
+</head>
+<body>
+<p>The FreeCAD Developers Handbook has moved to <a href="https://www.freecad.org/dev/teams/">https://www.freecad.org/dev/teams/</a>.</p>
+</body>
+</html>
