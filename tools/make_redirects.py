@@ -113,6 +113,12 @@ MOVED_SECTIONS = {
         "maintainers-guide": "/dev/teams/maintainers/",
         "technical-guide": "/dev/tech/",
     },
+    "/roadmap/": {
+        "development-roadmap": "/dev/roadmap/",
+    },
+    "/gettingstarted/CLion": {
+        "getting-started": "/dev/setup/clion/",
+    },
     "/designguide/": {
         "how-to-use-this-guide": "/dev/design/intro/#how-to-use-this-guide",
         "assumptions": "/dev/design/intro/#assumptions",
@@ -222,15 +228,10 @@ OTHER_PATHS = {
     "/images/": "/dev/design/branding/",
     "/images/guidelines.pdf": "/dev/design/branding/guidelines.pdf",
     "/images/guidelines-4.svg": "/dev/design/branding/guidelines.svg",
-    "/images/logo_kit.zip": "https://fpa.freecad.org/images/logos/logo_kit.zip",
+    "/images/logo_kit.zip": "/dev/design/branding/#logo-kit",
+    "/images/FreeCAD-symbol.svg": "/dev/design/branding/#symbol",
+    "/images/FreeCAD-wordmark.svg": "/dev/design/branding/#wordmark",
 }
-
-# Images kept as real files at their old paths, because an <img> elsewhere
-# cannot follow a browser redirect.
-KEPT_FILES = [
-    "images/FreeCAD-symbol.svg",
-    "images/FreeCAD-wordmark.svg",
-]
 
 RESOLVE_JS = """\
         // The new URL for an entry of the map ({{to, anchors}}) and the "#..."
@@ -372,13 +373,6 @@ def write_not_found() -> None:
     (OUTPUT / "404.html").write_text(page, encoding="utf-8", newline="\n")
 
 
-def copy_kept_files() -> None:
-    for relative in KEPT_FILES:
-        target = OUTPUT / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / relative, target)
-
-
 def generate() -> None:
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
@@ -386,19 +380,16 @@ def generate() -> None:
     for old_path in URL_MAP:
         write_redirect(old_path)
     write_not_found()
-    copy_kept_files()
     # Serve the files as they are, without a Jekyll build.
     (OUTPUT / ".nojekyll").touch()
-    print(f"Wrote {len(URL_MAP)} redirect pages and {len(KEPT_FILES)} kept files to {OUTPUT}")
+    print(f"Wrote {len(URL_MAP)} redirect pages to {OUTPUT}")
 
 
 # --- Checking -------------------------------------------------------------
 
 
-def heading_ids(markdown: str) -> list:
-    """The ids of a Markdown file's headings, in order, as GitHub-style
-    automatic ids. Both kramdown's GFM parser (the old site) and Hugo's
-    Goldmark (the new site) make these."""
+def anchor_ids(markdown: str) -> list:
+    """Heading ids and explicit span anchors, in document order."""
     ids = []
     seen = {}
     fence = None
@@ -417,6 +408,8 @@ def heading_ids(markdown: str) -> list:
             continue
         if fence is not None:
             continue
+        # The new handbook preserves old section links with empty spans.
+        ids.extend(re.findall(r'<span id="([^"]+)"></span>', line))
         match = re.match(r"#{1,6}\s+(.*?)\s*#*\s*$", line)
         if not match:
             continue
@@ -467,7 +460,7 @@ def check(website: Path) -> bool:
         source = new_source(website, path)
         if source is None:
             return f"{new}: no such page"
-        if anchor and anchor not in heading_ids(source.read_text(encoding="utf-8")):
+        if anchor and anchor not in anchor_ids(source.read_text(encoding="utf-8")):
             return f"{new}: no such anchor on {source.relative_to(website)}"
         return None
 
@@ -496,7 +489,7 @@ def check(website: Path) -> bool:
     for old in URL_MAP:
         if not old_source(old).is_file():
             continue
-        old_ids = heading_ids(old_source(old).read_text(encoding="utf-8"))
+        old_ids = anchor_ids(old_source(old).read_text(encoding="utf-8"))
         anchors = anchor_map(old)
         for old_id in anchors:
             if old_id not in old_ids:
