@@ -23,7 +23,7 @@
             }
             return /^https?:/.test(target) ? target : "https://www.freecad.org" + target;
         }
-        window.location.replace(resolve({"to": "/dev/setup/clion/"}, window.location.hash));
+        window.location.replace(resolve({"to": "/dev/setup/clion/", "anchors": {"getting-started": "/dev/setup/clion/"}}, window.location.hash));
     })();
 </script>
 </head>
